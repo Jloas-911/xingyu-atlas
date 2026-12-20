@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="20 位伙伴的 3D 潮玩角色图鉴。收藏、旋转、互动，遇见每个名字里的小宇宙。">
+  <meta name="theme-color" content="#e9d8f6">
+  <title>星遇图鉴 · Twenty Little Wonders</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231b1835'/%3E%3Cpath d='M32 8L38 26L56 32L38 38L32 56L26 38L8 32L26 26Z' fill='%23d8c4ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="vendor/model-viewer.min.js"></script>
+  <script src="vendor/anime.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <div class="nebula nebula-one" aria-hidden="true"></div>
+  <div class="nebula nebula-two" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="星遇图鉴首页"><span class="brand-mark">✦</span><span><strong>星遇图鉴</strong><small>TWENTY LITTLE WONDERS</small></span></a>
+      <div class="world-nav"><span class="nav-dot"></span> 星遇小镇 <span class="nav-separator">/</span><span class="world-name">今天，也要闪闪发光</span></div>
+      <div class="header-actions"><button class="icon-button" id="sound-toggle" title="开启轻音效" aria-label="开启轻音效" aria-pressed="false"><span id="sound-icon">♫</span></button><button class="icon-button" id="motion-toggle" title="暂停动画" aria-label="暂停动画" aria-pressed="false">◌</button><span class="header-divider"></span><span class="live-badge"><i></i>20 位同行者</span></div>
+    </header>
+
+    <label class="mobile-picker"><span>✧ 现在想遇见谁？</span><select id="mobile-character-select" aria-label="切换当前角色"></select><span aria-hidden="true">⌄</span></label>
+    <main class="experience">
+      <aside class="roster-panel glass-panel" aria-label="角色选择">
+        <div class="panel-title"><div><span class="eyebrow">MEET YOUR LITTLE WONDERS</span><h2>我的角色<span>✧</span></h2></div><span class="collection-count">20</span></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="寻找姓名 / 昵称 / 首字母" autocomplete="off" aria-label="搜索角色"><kbd>/</kbd></label>
+        <div class="filters" role="group" aria-label="筛选角色"><button class="filter active" data-filter="all" aria-pressed="true">全部 <b>20</b></button><button class="filter" data-filter="male" aria-pressed="false">先生 <b>6</b></button><button class="filter" data-filter="female" aria-pressed="false">小姐 <b>14</b></button><button class="filter filter-favorite" data-filter="favorite" aria-pressed="false" aria-label="查看收藏">♡</button></div>
+        <div class="roster-scroll"><div id="roster" class="roster"></div><div class="empty-state" id="empty-state" hidden><span>✧</span><p>这里还没有遇见的人</p><small>试试其他关键词，或收藏喜欢的角色</small></div></div>
+        <div class="roster-footer"><span class="tiny-spark">✦</span> 二十种性格，同一片星空 <span id="visible-count">20 / 20</span></div>
+      </aside>
+
+      <section class="character-stage" aria-label="动态角色展示">
+        <div class="stage-top"><span class="chapter-label">CHARACTER ROOM <span>✧</span> 角色展示室</span><span class="edition-badge">VOL. 01 · 星遇计划</span></div>
+        <div class="stage-copy"><p class="stage-kicker">HELLO, LITTLE WONDER.</p><h1>把可爱，<span>变成立体。</span><i>✧</i></h1><p class="stage-subtitle">在这里，每个普通的名字都有自己的闪光。</p></div>
+        <div class="stage-scene" id="stage-scene">
+          <div class="portrait-halo" aria-hidden="true"></div><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div><div class="orbit orbit-three" aria-hidden="true"></div>
+          <span class="scene-spark spark-one" aria-hidden="true">✦</span><span class="scene-spark spark-two" aria-hidden="true">✧</span><span class="scene-spark spark-three" aria-hidden="true">+</span><span class="scene-spark spark-four" aria-hidden="true">✧</span>
+          <div class="floating-note note-one" id="floating-note"><span>✦</span> 温柔是我的隐藏技能</div>
+          <div class="character-art" id="character-art" aria-label="3D 角色展示"><div id="character"><model-viewer id="character-model" camera-controls camera-orbit="-12deg 77deg auto" min-camera-orbit="auto 45deg 65%" max-camera-orbit="auto 100deg 145%" field-of-view="27deg" shadow-intensity=".8" shadow-softness="1" exposure="1.12" environment-image="neutral" interaction-prompt="none" touch-action="pan-y" loading="eager" reveal="auto" alt="星遇角色 3D 手办"></model-viewer></div><div class="model-loading" id="model-loading"><span></span><p>你的伙伴正在赶来…</p></div></div>
+          <div class="summon-platform" aria-hidden="true"><div></div><span></span></div>
+          <button class="greet-bubble" id="greet" title="和角色互动"><span>♡</span> 互动一下</button><span class="orbit-hint">↔ 拖动旋转 · 滚轮缩放</span><div class="theme-charm" id="theme-charm"></div>
+        </div>
+        <div class="stage-bottom"><button class="stage-arrow" id="previous" aria-label="上一位角色">←</button><div class="stage-caption"><span class="caption-line"></span><span id="stage-number">NO. 019</span><span class="caption-line"></span><small>每一份独特，都值得被珍藏</small></div><button class="stage-arrow" id="next" aria-label="下一位角色">→</button></div>
+        <div class="stage-utilities"><button class="text-button" id="random"><span>⤨</span> 随机邂逅</button><button class="text-button" id="spin"><span>⟳</span> 转个圈</button><button class="text-button" id="tour" aria-pressed="false"><span id="tour-icon">▷</span><span id="tour-text">自动巡游</span></button><span class="key-hint">← → 切换</span></div>
+      </section>
+
+      <section class="profile-panel glass-panel" aria-label="角色档案" aria-live="polite">
+        <div class="profile-scroll" id="profile-scroll">
+          <div class="profile-topline"><span class="profile-number" id="profile-number">WONDER / 019</span><button class="favorite-button" id="favorite" aria-label="收藏当前角色" aria-pressed="false">♡</button></div>
+          <div class="rarity"><span>✦ ✦ ✦ ✦ ✦</span><span class="rarity-label">SSR · 独一无二</span></div>
+          <div class="character-heading"><p id="role-label" class="role-label">暖心料理师</p><h2 id="alias">卤肉饭</h2><div class="real-name"><span id="real-name">刘若凡小姐</span><span class="name-divider"></span><span id="initials">LRF</span><span id="theme-mark">✦</span></div></div>
+          <div class="personality-tags" id="tags"></div>
+          <div class="quote-card"><span class="quote-mark">“</span><p id="quote"></p><span class="quote-star">✧</span></div>
+          <div class="section-label"><span>角色印象</span><span>CHARACTER ESSENCE</span></div><p class="description" id="description"></p>
+          <div class="section-label skills-heading"><span>专属天赋</span><span>UNIQUE TALENTS</span></div><div class="skill-list" id="skills"></div>
+          <div class="companions-label"><span>同频伙伴</span><span>ANOTHER LITTLE WONDER</span></div><div id="companions" class="companions"></div>
+        </div>
+        <div class="profile-actions"><button class="primary-button" id="story"><span>✧</span> 展开角色故事 <span>↗</span></button><button class="export-button" id="export"><span>↓</span> 珍藏角色卡</button></div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>MADE OF NAMES, FULL OF WONDERS.</span><span>献给每一个闪闪发光的普通人 <i>✦</i></span><span>星遇计划 · VOL. 01</span></footer>
+  </div>
+  <dialog id="story-dialog" class="story-dialog"><button class="dialog-close icon-button" id="close-story" aria-label="关闭故事">×</button><div id="story-content"></div><button class="primary-button dialog-confirm" id="story-confirm">把这份闪光记在心里 <span>✦</span></button></dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
